@@ -4,186 +4,282 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>image-to-square · favicon maker</title>
+
+    <!-- General & Color Scheme -->
+    <meta name="description" content="Crop, pan, and zoom images into a 256x256 square PNG favicon directly in the browser.">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#ffffff">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="image-to-square · favicon maker">
+    <meta property="og:description" content="Crop, pan, and zoom images into a 256x256 square PNG favicon directly in the browser.">
+    <meta property="og:image" content="https://raw.githubusercontent.com/igiteam/imagetosquare/refs/heads/main/imagetosquare.png">
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="image-to-square · favicon maker">
+    <meta name="twitter:description" content="Crop, pan, and zoom images into a 256x256 square PNG favicon directly in the browser.">
+    <meta name="twitter:image" content="https://raw.githubusercontent.com/igiteam/imagetosquare/refs/heads/main/imagetosquare.png">
+
+    <!-- Favicons & iOS Home Screen -->
+    <link rel="icon" href="https://raw.githubusercontent.com/igiteam/imagetosquare/refs/heads/main/imagetosquare.png">
+    <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/igiteam/imagetosquare/refs/heads/main/imagetosquare.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Image to Square">
+
     <style>
-        * { box-sizing: border-box; margin: 0; user-select: none; }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; }
         body {
-            background: #1e1e2f;
-            font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+            background: #ffffff;
+            color: #1f2328;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 13px;
+            line-height: 1.5;
             min-height: 100vh;
-            display: flex; align-items: center; justify-content: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             padding: 1.5rem;
         }
         .film {
-            background: #0b0b12;
-            border-radius: 3rem;
-            padding: 1.8rem 2rem 2rem 2rem;
-            box-shadow: 0 25px 40px -8px rgba(0,0,0,0.8), 0 0 0 2px #3e3e5a inset;
-            max-width: 700px; width: 100%;
+            background: #ffffff;
+            border: 1px solid #d0d7de;
+            border-radius: 6px;
+            padding: 1.25rem 1.5rem 1.5rem;
+            max-width: 700px;
+            width: 100%;
+            box-shadow: 0 1px 3px rgba(31, 35, 40, 0.06);
         }
         h1 {
-            font-size: 2.1rem; font-weight: 500; letter-spacing: -0.02em;
-            color: #e9e9ff;
-            display: flex; align-items: center; justify-content: space-between;
-            padding: 0 0.25rem 1.2rem 0.25rem;
+            font-size: 1.15rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: #1f2328;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 0.9rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #d8dee4;
         }
         h1 span {
-            font-size: 1rem; background: #2a2a40;
-            padding: 0.35rem 1rem; border-radius: 40px;
-            font-weight: 400; color: #b9b9e0;
-            border: 1px solid #50507a;
-            box-shadow: inset 0 1px 2px #ffffff0d;
+            font-size: 0.75rem;
+            background: #f6f8fa;
+            padding: 0.2rem 0.65rem;
+            border-radius: 2rem;
+            font-weight: 500;
+            color: #57606a;
+            border: 1px solid #d0d7de;
         }
         .drop-zone {
-            background: #12121c;
-            border: 3px dashed #3c3c5e;
-            border-radius: 2rem;
-            padding: 1.5rem 1.5rem 1rem 1.5rem;
-            display: flex; flex-direction: column;
-            align-items: center; justify-content: center;
-            transition: all 0.2s ease;
+            background: #f6f8fa;
+            border: 1px dashed #8c959f;
+            border-radius: 6px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
             cursor: pointer;
             min-height: 340px;
             position: relative;
-            box-shadow: inset 0 0 30px #00000055;
+            user-select: none;
         }
         .drop-zone.drag-over {
-            border-color: #8f8ff0; background: #1a1a2e;
-            box-shadow: 0 0 0 4px #8f8ff033, inset 0 0 20px #8f8ff022;
+            border-color: #0969da;
+            border-style: solid;
+            background: #ddf4ff;
         }
         .drop-zone.has-image {
-            border-style: solid; border-color: #50507a; padding: 1rem;
+            border-style: solid;
+            border-color: #d0d7de;
+            background: #ffffff;
+            padding: 1rem;
         }
         .canvas-wrapper {
-            display: flex; flex-direction: column;
-            align-items: center; justify-content: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
             width: 100%;
         }
         .preview-label {
-            font-size: 0.8rem; text-transform: uppercase;
-            letter-spacing: 2px; color: #7e7ea8;
-            margin-bottom: 0.5rem;
-            align-self: flex-start; padding-left: 0.5rem;
+            font-size: 0.75rem;
+            color: #57606a;
+            margin-bottom: 0.6rem;
+            align-self: flex-start;
         }
         .canvas-container {
-            display: flex; justify-content: center; align-items: center;
-            background: #1a1a26; border-radius: 1.5rem; padding: 1rem;
-            box-shadow: 0 0 0 2px #2e2e46 inset, 0 12px 25px -10px black;
-            width: fit-content; margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f6f8fa;
+            border: 1px solid #d0d7de;
+            border-radius: 6px;
+            padding: 0.75rem;
+            width: fit-content;
+            margin: 0 auto;
         }
         canvas#previewCanvas {
-            display: block; width: 256px; height: 256px;
-            border-radius: 1.2rem;
+            display: block;
+            width: 256px;
+            height: 256px;
+            border-radius: 4px;
             background:
-                repeating-conic-gradient(#2f2f44 0% 25%, #262638 0% 50%) 50% / 20px 20px;
-            box-shadow: 0 0 0 1px #5b5b8b, 0 10px 20px -5px black;
-            cursor: grab; touch-action: none;
+                repeating-conic-gradient(#eaeef2 0% 25%, #ffffff 0% 50%) 50% / 20px 20px;
+            border: 1px solid #d0d7de;
+            cursor: grab;
+            touch-action: none;
         }
         canvas#previewCanvas.dragging { cursor: grabbing; }
         canvas#previewCanvas.no-drag  { cursor: default; }
 
         .placeholder {
-            display: flex; flex-direction: column;
-            align-items: center; justify-content: center;
-            gap: 0.8rem; color: #7e7ea8;
-            width: 100%; text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.65rem;
+            color: #57606a;
+            width: 100%;
+            text-align: center;
         }
         .placeholder svg {
-            width: 64px; height: 64px; opacity: 0.7;
-            filter: drop-shadow(0 8px 12px black);
+            width: 48px;
+            height: 48px;
+            color: #57606a;
+            opacity: 0.85;
         }
         .placeholder p {
-            font-size: 1.15rem; font-weight: 350;
-            background: #1f1f30; padding: 0.4rem 1.4rem;
-            border-radius: 60px; border: 1px solid #383856;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #1f2328;
+            background: #ffffff;
+            padding: 0.35rem 0.9rem;
+            border-radius: 6px;
+            border: 1px solid #d0d7de;
         }
-        .placeholder small { font-size: 0.8rem; opacity: 0.8; }
+        .placeholder small {
+            font-size: 0.78rem;
+            color: #57606a;
+        }
 
         .action-bar {
-            display: flex; justify-content: space-between;
-            align-items: center; gap: 1rem;
-            margin-top: 1.5rem; padding: 0 0.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            margin-top: 1.1rem;
             flex-wrap: wrap;
         }
         .file-input-label {
-            background: #2c2c48; border: 1px solid #56568a;
-            color: #dfdfee; font-weight: 450;
-            padding: 0.65rem 1.5rem; border-radius: 3rem;
-            font-size: 0.95rem; cursor: pointer;
-            transition: 0.15s;
-            display: flex; align-items: center; gap: 8px;
-            box-shadow: 0 5px 0 #0d0d18;
+            background: #f6f8fa;
+            border: 1px solid #d0d7de;
+            color: #1f2328;
+            font-weight: 500;
+            padding: 0.45rem 0.95rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            user-select: none;
         }
         .file-input-label:hover {
-            background: #3b3b60; border-color: #7e7ec0;
-            transform: translateY(-1px); box-shadow: 0 6px 0 #0d0d18;
-        }
-        .file-input-label:active {
-            transform: translateY(4px); box-shadow: 0 1px 0 #0d0d18;
+            background: #eaeef2;
+            border-color: #8c959f;
         }
         input[type="file"] { display: none; }
 
-        .btn-group { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+        .btn-group { display: flex; gap: 0.5rem; flex-wrap: wrap; }
         .clear-btn, .download-btn {
-            background: #1c1c2b; border: 1px solid #494970;
-            color: #aaaad0;
-            padding: 0.65rem 1.5rem; border-radius: 3rem;
-            font-size: 0.95rem; font-weight: 450;
-            cursor: pointer; transition: 0.15s;
-            display: flex; align-items: center; gap: 8px;
-            box-shadow: 0 5px 0 #0d0d18;
+            background: #f6f8fa;
+            border: 1px solid #d0d7de;
+            color: #1f2328;
+            padding: 0.45rem 0.95rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            font-family: inherit;
+            cursor: pointer;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
         }
-        .clear-btn:hover, .download-btn:hover {
-            background: #2b2b44; color: #e5e5ff;
-            border-color: #7e7eaf;
-            transform: translateY(-1px); box-shadow: 0 6px 0 #0d0d18;
-        }
-        .clear-btn:active, .download-btn:active {
-            transform: translateY(4px); box-shadow: 0 1px 0 #0d0d18;
+        .clear-btn:hover {
+            background: #ffebe9;
+            border-color: #ff8182;
+            color: #cf222e;
         }
         .clear-btn:disabled, .download-btn:disabled {
-            opacity: 0.25; pointer-events: none;
-            filter: grayscale(0.5);
-            transform: translateY(2px); box-shadow: 0 2px 0 #0d0d18;
+            opacity: 0.45;
+            pointer-events: none;
         }
         .download-btn {
-            background: #2a2a4a; border-color: #6d6db0; color: #e0e0ff;
+            background: #1f883d;
+            border-color: #1f883d;
+            color: #ffffff;
         }
         .download-btn:hover {
-            background: #3d3d6a; border-color: #9a9ae0;
+            background: #1a7f37;
+            border-color: #1a7f37;
         }
 
         .zoom-row {
-            display: flex; align-items: center;
-            gap: 0.75rem; margin-top: 0.9rem;
-            padding: 0 0.5rem; justify-content: center;
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            margin-top: 0.8rem;
+            padding: 0 0.25rem;
+            justify-content: center;
             width: 100%;
         }
         .zoom-row label {
-            font-size: 0.8rem; color: #9e9ed0;
-            text-transform: uppercase; letter-spacing: 1px;
-            min-width: 44px; text-align: right;
+            font-size: 0.75rem;
+            color: #57606a;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            min-width: 44px;
+            text-align: right;
         }
         .zoom-row input[type="range"] {
-            flex: 1; max-width: 220px;
-            accent-color: #8f8ff0;
-            height: 4px; cursor: pointer;
+            flex: 1;
+            max-width: 220px;
+            accent-color: #0969da;
+            height: 4px;
+            cursor: pointer;
         }
         .zoom-row .zoom-value {
-            font-size: 0.8rem; color: #7e7ea8;
-            min-width: 44px; font-variant-numeric: tabular-nums;
+            font-size: 0.78rem;
+            color: #57606a;
+            min-width: 44px;
+            font-variant-numeric: tabular-nums;
         }
 
         .hint {
-            font-size: 0.8rem; color: #6b6b99;
-            text-align: center; margin-top: 1rem;
-            border-top: 1px solid #282840;
-            padding-top: 1rem; letter-spacing: 0.3px;
+            font-size: 0.75rem;
+            color: #57606a;
+            text-align: center;
+            margin-top: 1rem;
+            border-top: 1px solid #d8dee4;
+            padding-top: 0.85rem;
         }
         .hint kbd {
-            background: #1e1e2e; border-radius: 6px;
-            padding: 0.1rem 0.6rem;
-            border: 1px solid #3f3f60;
-            font-size: 0.7rem; color: #bcbce6;
+            background: #f6f8fa;
+            border-radius: 4px;
+            padding: 0.1rem 0.45rem;
+            border: 1px solid #d0d7de;
+            box-shadow: inset 0 -1px 0 #d0d7de;
+            font-size: 0.72rem;
+            color: #1f2328;
+            font-family: inherit;
         }
         .drop-zone.has-image .placeholder { display: none; }
         .drop-zone:not(.has-image) .canvas-wrapper { display: none; }
@@ -193,7 +289,7 @@
 <body>
     <div class="film">
         <h1>
-            🎬 image-to-square
+            <span>image-to-square</span>
             <span>favicon</span>
         </h1>
 
@@ -211,7 +307,7 @@
             </div>
 
             <div class="canvas-wrapper">
-                <div class="preview-label">◇ drag to reposition · scroll / slider to zoom</div>
+                <div class="preview-label">drag to reposition · scroll or slider to zoom</div>
                 <div class="canvas-container">
                     <canvas id="previewCanvas" width="256" height="256"></canvas>
                 </div>
@@ -224,17 +320,17 @@
         </div>
 
         <div class="action-bar">
-            <label for="fileInput" class="file-input-label">📁 Choose image</label>
+            <label for="fileInput" class="file-input-label">Choose image</label>
             <input type="file" id="fileInput" accept="image/*">
 
             <div class="btn-group">
-                <button id="downloadBtn" class="download-btn" disabled>⬇ Save PNG</button>
-                <button id="clearBtn" class="clear-btn" disabled>✕ Clear</button>
+                <button id="downloadBtn" class="download-btn" disabled>Save PNG</button>
+                <button id="clearBtn" class="clear-btn" disabled>Clear</button>
             </div>
         </div>
 
         <div class="hint">
-            <kbd>drag</kbd> to move · <kbd>scroll</kbd> or <kbd>slider</kbd> to zoom · <kbd>0.2×–5×</kbd>
+            <kbd>drag</kbd> to move · <kbd>scroll</kbd> or <kbd>slider</kbd> to zoom · <kbd>0.2x-5x</kbd>
         </div>
     </div>
 
@@ -286,12 +382,12 @@
                 const { w, h } = scaledSize();
 
                 if (w <= SIZE) {
-                    offsetX = (SIZE - w) / 2;              // center horizontally
+                    offsetX = (SIZE - w) / 2;
                 } else {
                     offsetX = Math.min(0, Math.max(SIZE - w, offsetX));
                 }
                 if (h <= SIZE) {
-                    offsetY = (SIZE - h) / 2;              // center vertically
+                    offsetY = (SIZE - h) / 2;
                 } else {
                     offsetY = Math.min(0, Math.max(SIZE - h, offsetY));
                 }
@@ -314,10 +410,9 @@
                 ctx.imageSmoothingQuality = 'high';
                 ctx.drawImage(img, offsetX, offsetY, w, h);
 
-                // show a subtle frame when image doesn't fill canvas (zoomed out)
                 if (!isCovering()) {
                     ctx.save();
-                    ctx.strokeStyle = 'rgba(143,143,240,0.35)';
+                    ctx.strokeStyle = 'rgba(9, 105, 218, 0.45)';
                     ctx.lineWidth = 2;
                     ctx.strokeRect(1, 1, SIZE - 2, SIZE - 2);
                     ctx.restore();
@@ -326,7 +421,6 @@
 
             function computeBaseScale() {
                 if (!img) { baseScale = 1; return; }
-                // At zoom = 1 → "cover" the canvas with the smaller side
                 baseScale = Math.max(SIZE / img.naturalWidth, SIZE / img.naturalHeight);
             }
 
@@ -404,17 +498,11 @@
             window.addEventListener('dragover', (e) => e.preventDefault());
             window.addEventListener('drop',    (e) => e.preventDefault());
 
-            // Click on the *empty* zone opens picker — but never when the
-            // click originated from the canvas or any control inside it.
             dropZone.addEventListener('click', (e) => {
-                // If we already have an image, only open picker when clicking
-                // directly on the dropZone background (not on children).
                 if (img) {
                     if (e.target === dropZone) fileInput.click();
                     return;
                 }
-                // No image yet: allow clicking anywhere except the label/button
-                // (there are none inside the placeholder anyway).
                 fileInput.click();
             });
 
@@ -429,13 +517,12 @@
 
             // ------------- zoom slider -------------
             zoomSlider.addEventListener('input', (e) => {
-                e.stopPropagation();          // don't let dropZone see it
+                e.stopPropagation();
                 if (!img) return;
 
                 const newZoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, parseFloat(zoomSlider.value)));
                 if (Math.abs(newZoom - zoom) < 1e-6) return;
 
-                // anchor zoom around canvas center
                 const cx = SIZE / 2, cy = SIZE / 2;
                 const imgXAtCenter = (cx - offsetX) / (baseScale * zoom);
                 const imgYAtCenter = (cy - offsetY) / (baseScale * zoom);
@@ -448,7 +535,6 @@
                 draw();
             });
 
-            // Prevent slider mousedown from bubbling up & starting the file picker
             zoomSlider.addEventListener('pointerdown', (e) => e.stopPropagation());
             zoomSlider.addEventListener('click',       (e) => e.stopPropagation());
 
@@ -463,7 +549,6 @@
 
             canvas.addEventListener('pointerdown', (e) => {
                 if (!img) return;
-                // Only allow dragging when the image fully covers the canvas.
                 if (!isCovering()) return;
 
                 e.preventDefault();
